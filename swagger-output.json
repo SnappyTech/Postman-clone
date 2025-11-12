@@ -1,0 +1,991 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Postman Clone API",
+    "description": "Swagger documentation for all APIs in postman_clone_db",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "securityDefinitions": {
+  "bearerAuth": {
+    "type": "apiKey",
+    "name": "Authorization",
+    "in": "header",
+    "description": "Enter your JWT token as: Bearer <token>"
+  }
+},
+"security": [
+  {
+    "bearerAuth": []
+  }
+],
+
+  "paths": {
+    "/signup": {
+      "post": {
+        "description": "",
+        "security": [],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "full_name": {
+                  "example": "any"
+                },
+                "email": {
+                  "example": "any"
+                },
+                "password": {
+                  "example": "any"
+                },
+                "role": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "description": "",
+        "security": [],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "example": "any"
+                },
+                "password": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+
+  "/profile": {
+  "get": {
+    "description": "Fetch logged-in user's profile details",
+    "responses": {
+      "200": { "description": "OK" },
+      "401": { "description": "Unauthorized" }
+    }
+  }
+},
+
+    "/api/users/": {
+  "get": {
+    "description": "Get all users",
+    "responses": {
+      "200": { "description": "OK" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "post": {
+    "description": "Create a new user",
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "full_name": { "example": "any" },
+            "email": { "example": "any" },
+            "role": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "201": { "description": "Created" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+"/api/users/{id}": {
+  "get": {
+    "description": "Get user by ID",
+    "parameters": [
+      { "name": "id", "in": "path", "required": true, "type": "string" }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "patch": {
+    "description": "Update user details",
+    "parameters": [
+      { "name": "id", "in": "path", "required": true, "type": "string" },
+      {
+        "name": "body",
+        "in": "body",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "full_name": { "example": "any" },
+            "email": { "example": "any" },
+            "role": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "delete": {
+    "description": "Delete user by ID",
+    "parameters": [
+      { "name": "id", "in": "path", "required": true, "type": "string" }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+    "/api/requests/": {
+  "get": {
+    "description": "Get all requests",
+    "responses": {
+      "200": { "description": "OK" }
+    }
+  },
+  "post": {
+    "description": "Create a new request",
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "collection_id": { "example": "any" },
+            "created_by": { "example": "any" },
+            "name": { "example": "any" },
+            "method": { "example": "any" },
+            "url": { "example": "any" },
+            "headers": { "example": "any" },
+            "body": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "201": { "description": "Created" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+"/api/requests/{id}": {
+  "get": {
+    "description": "Get request by ID",
+    "parameters": [
+      { "name": "id", "in": "path", "required": true, "type": "string" }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "patch": {
+    "description": "Update request by ID",
+    "parameters": [
+      { "name": "id", "in": "path", "required": true, "type": "string" },
+      {
+        "name": "body",
+        "in": "body",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": { "example": "any" },
+            "method": { "example": "any" },
+            "url": { "example": "any" },
+            "headers": { "example": "any" },
+            "body": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "delete": {
+    "description": "Delete request by ID",
+    "parameters": [
+      { "name": "id", "in": "path", "required": true, "type": "string" }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+  "/api/collections/": {
+  "get": {
+    "description": "Retrieve all collections",
+    "responses": {
+      "200": {
+        "description": "OK"
+      },
+      "500": {
+        "description": "Internal Server Error"
+      }
+    }
+  },
+  "post": {
+  "description": "Create a new collection",
+  "parameters": [
+    {
+      "name": "body",
+      "in": "body",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": { "type": "integer", "example": 1 },
+          "name": { "type": "string", "example": "User Management APIs" },
+          "description": { "type": "string", "example": "APIs related to user module" },
+          "created_by": { "type": "string", "example": "reshu" }
+        },
+        "required": ["workspace_id", "name", "created_by"]
+      }
+    }
+  ],
+  "responses": {
+    "201": { "description": "Collection created successfully" },
+    "400": { "description": "workspace_id, name, and created_by are required" },
+    "500": { "description": "Internal Server Error" }
+  }
+}
+},
+"/api/collections/{id}": {
+  "get": {
+    "description": "Get collection by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "patch": {
+    "description": "Update collection by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": { "example": "any" },
+            "description": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "delete": {
+    "description": "Delete collection by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+   "/api/workspaces/": {
+  "get": {
+    "description": "Retrieve all workspaces",
+    "responses": {
+      "200": { "description": "OK" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "post": {
+    "description": "Create a new workspace",
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": { "example": "any" },
+            "description": { "example": "any" },
+            "created_by": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "201": { "description": "Created" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+"/api/workspaces/{id}": {
+  "get": {
+    "description": "Get workspace by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "patch": {
+    "description": "Update workspace by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": { "example": "any" },
+            "description": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "delete": {
+    "description": "Delete workspace by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+    "/api/environments/workspace/{workspaceId}": {
+  "get": {
+    "description": "Get all environments for a workspace",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+"/api/environments/{id}": {
+  "get": {
+    "description": "Get environment by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "patch": {
+    "description": "Update environment by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "delete": {
+    "description": "Delete environment by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+"/api/environments/": {
+  "post": {
+    "description": "Create a new environment",
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": { "example": "any" },
+            "workspace_id": { "example": "any" },
+            "created_by": { "example": "any" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "201": { "description": "Created" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+   "/api/history/user/{userId}": {
+  "get": {
+    "description": "Get request history for a specific user",
+    "parameters": [
+      {
+        "name": "userId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the user"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+"/api/history/": {
+  "post": {
+    "description": "Add a new request history record",
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "request_id": { "example": "any", "description": "ID of the request" },
+            "user_id": { "example": "any", "description": "ID of the user" },
+            "response_status": { "example": "any", "description": "Status of the response" },
+            "response_body": { "example": "any", "description": "Response body content" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "201": { "description": "Created" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+"/api/history/{id}": {
+  "delete": {
+    "description": "Delete a request history record by ID",
+    "parameters": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the history record"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+    "/api/collections/{collectionId}/users": {
+  "get": {
+    "description": "Get all users of a specific collection",
+    "parameters": [
+      {
+        "name": "collectionId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the collection"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "post": {
+    "description": "Add a user to a specific collection",
+    "parameters": [
+      {
+        "name": "collectionId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the collection"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "user_id": { "example": "any", "description": "ID of the user to add" },
+            "permission": { "example": "any", "description": "Permission of the user in the collection" }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "201": { "description": "Created" },
+      "400": { "description": "Bad Request" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+    "/api/collections/{collectionId}/users/{userId}": {
+  "patch": {
+    "description": "Update the role of a user in a specific collection",
+    "parameters": [
+      {
+        "name": "collectionId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the collection"
+      },
+      {
+        "name": "userId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the user to update"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "example": "any",
+              "description": "New role of the user in the collection"
+            }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "delete": {
+    "description": "Remove a user from a specific collection",
+    "parameters": [
+      {
+        "name": "collectionId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the collection"
+      },
+      {
+        "name": "userId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the user to remove"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+    "/api/workspaces/{workspaceId}/users": {
+  "get": {
+    "description": "Get all users in a specific workspace",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the workspace"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "post": {
+    "description": "Add a user to a specific workspace",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the workspace"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "user_id": {
+              "example": "any",
+              "description": "ID of the user to add"
+            },
+            "role": {
+              "example": "any",
+              "description": "Role of the user in the workspace"
+            }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "201": { "description": "Created" },
+      "400": { "description": "Bad Request" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+    "/api/workspaces/{workspaceId}/users/{userId}": {
+  "patch": {
+    "description": "Update the role of a user in a specific workspace",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the workspace"
+      },
+      {
+        "name": "userId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the user to update"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "example": "any",
+              "description": "New role of the user in the workspace"
+            }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "delete": {
+    "description": "Remove a user from a specific workspace",
+    "parameters": [
+      {
+        "name": "workspaceId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the workspace"
+      },
+      {
+        "name": "userId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the user to remove"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+     
+    "/api/environments/{environmentId}/variables": {
+  "get": {
+    "description": "Retrieve all variables for a specific environment",
+    "parameters": [
+      {
+        "name": "environmentId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the environment"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "post": {
+    "description": "Add a new variable to a specific environment",
+    "parameters": [
+      {
+        "name": "environmentId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the environment"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "example": "any",
+              "description": "Variable name"
+            },
+            "value": {
+              "example": "any",
+              "description": "Variable value"
+            }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "201": { "description": "Created" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+},
+
+    "/api/environments/{environmentId}/variables/{varId}": {
+  "patch": {
+    "description": "Update a specific variable in an environment",
+    "parameters": [
+      {
+        "name": "environmentId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the environment"
+      },
+      {
+        "name": "varId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the variable to update"
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "example": "any",
+              "description": "Updated variable name"
+            },
+            "value": {
+              "example": "any",
+              "description": "Updated variable value"
+            }
+          }
+        }
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  },
+  "delete": {
+    "description": "Delete a specific variable from an environment",
+    "parameters": [
+      {
+        "name": "environmentId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the environment"
+      },
+      {
+        "name": "varId",
+        "in": "path",
+        "required": true,
+        "type": "string",
+        "description": "ID of the variable to delete"
+      }
+    ],
+    "responses": {
+      "200": { "description": "OK" },
+      "404": { "description": "Not Found" },
+      "500": { "description": "Internal Server Error" }
+    }
+  }
+}
+}
+}
+
+
+
